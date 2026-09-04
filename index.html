@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIOZZ — Biomedical Equipment Archive</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Minimal Header Bar -->
+  <header class="header">
+    <div class="brand">
+      <h1>BIOZZ</h1>
+      <span class="sub">BIOMEDICAL INSTRUMENTS ARCHIVE</span>
+    </div>
+    <div class="counter" id="total-counter">WEEKLY TECH DEEP-DIVES</div>
+  </header>
+
+  <!-- Filter Navigation Bar -->
+  <nav class="nav-filters">
+    <button class="filter-btn active" onclick="filterCatalog('all')">ALL</button>
+    <button class="filter-btn" onclick="filterCatalog('Diagnostic')">DIAGNOSTIC</button>
+    <button class="filter-btn" onclick="filterCatalog('Life Support')">LIFE SUPPORT</button>
+    <button class="filter-btn" onclick="filterCatalog('Monitoring')">MONITORING</button>
+    <button class="filter-btn" onclick="filterCatalog('Imaging')">IMAGING</button>
+  </nav>
+
+  <!-- Grid Display -->
+  <main class="container">
+    <div id="catalog-grid" class="grid"></div>
+  </main>
+
+  <!-- Technical Spec Sheet Modal -->
+  <div id="modal" class="modal" onclick="handleBackdropClick(event)">
+    <div class="modal-box">
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+      
+      <div class="modal-header-badge">
+        <span id="modal-tag" class="tag"></span>
+        <span id="modal-risk-badge" class="origin-badge"></span>
+      </div>
+
+      <h2 id="modal-title"></h2>
+
+      <div class="modal-image-container">
+        <img id="modal-img" src="" alt="Biomedical instrument photo">
+      </div>
+
+      <!-- Technical Specifications Table -->
+      <div class="spec-grid">
+        <div class="spec-item">
+          <span class="label">CATEGORY</span>
+          <span id="modal-family" class="val"></span>
+        </div>
+        <div class="spec-item">
+          <span class="label">PRIMARY SIGNAL / FUNCTION</span>
+          <span id="modal-signal" class="val"></span>
+        </div>
+        <div class="spec-item">
+          <span class="label">CLINICAL PURPOSE</span>
+          <span id="modal-purpose" class="val"></span>
+        </div>
+        <div class="spec-item">
+          <span class="label">KEY COMPONENTS</span>
+          <span id="modal-components" class="val"></span>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <h3>WORKING PRINCIPLE & WORKING MECHANISM</h3>
+        <p id="modal-desc"></p>
+      </div>
+
+      <div class="modal-media-section">
+        <h3>VIDEO DEMONSTRATION / ANIMATION</h3>
+        <div id="modal-media"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    let activeFilter = 'all';
+
+    function renderGrid() {
+      const grid = document.getElementById('catalog-grid');
+      grid.innerHTML = '';
+      
+      const filtered = activeFilter === 'all' 
+        ? instruments 
+        : instruments.filter(i => i.category.toLowerCase() === activeFilter.toLowerCase());
+
+      filtered.forEach((inst) => {
+        const index = instruments.indexOf(inst);
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.onclick = () => openModal(index);
+        card.innerHTML = `
+          <div class="card-img-wrapper">
+            <img src="${inst.image}" alt="${inst.name}" loading="lazy">
+            <span class="tag">${inst.category}</span>
+          </div>
+          <div class="card-content">
+            <div class="card-meta">${inst.clinicalPurpose}</div>
+            <h3>${inst.name}</h3>
+            <p>${inst.shortDesc}</p>
+            <span class="read-more">VIEW WORKING PRINCIPLE &rarr;</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterCatalog(category) {
+      activeFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.innerText.toLowerCase() === category.toLowerCase() || (category === 'all' && btn.innerText === 'ALL'));
+      });
+      renderGrid();
+    }
+
+    function openModal(index) {
+      const item = instruments[index];
+      document.getElementById('modal-title').innerText = item.name;
+      document.getElementById('modal-tag').innerText = item.category.toUpperCase();
+      document.getElementById('modal-risk-badge').innerText = item.riskClass || 'Medical Device';
+      document.getElementById('modal-family').innerText = item.category;
+      document.getElementById('modal-signal').innerText = item.primarySignal || 'Electrical / Physical';
+      document.getElementById('modal-purpose').innerText = item.clinicalPurpose;
+      document.getElementById('modal-components').innerText = item.components || 'Sensors, Transducers, MCU';
+      document.getElementById('modal-img').src = item.image;
+      document.getElementById('modal-desc').innerText = item.fullDesc;
+      
+      document.getElementById('modal-media').innerHTML = `
+        <iframe src="${item.youtubeEmbed}" title="Working Demonstration" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      `;
+      
+      document.getElementById('modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+      document.getElementById('modal-media').innerHTML = '';
+      document.body.style.overflow = 'auto';
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'modal') closeModal();
+    }
+
+    // Initialize
+    renderGrid();
+  </script>
+</body>
+</html>
