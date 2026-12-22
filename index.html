@@ -33,7 +33,7 @@
     <div id="catalog-grid" class="grid"></div>
   </main>
 
-  <!-- Technical Spec Sheet Modal -->
+  <!-- Technical Spec Sheet Modal (for devices without a standalone page) -->
   <div id="modal" class="modal" onclick="handleBackdropClick(event)">
     <div class="modal-box">
       <button class="close-btn" onclick="closeModal()">&times;</button>
@@ -49,7 +49,6 @@
         <img id="modal-img" src="" alt="Biomedical instrument photo">
       </div>
 
-      <!-- Technical Specifications Table -->
       <div class="spec-grid">
         <div class="spec-item">
           <span class="label">CATEGORY</span>
@@ -97,7 +96,13 @@
         const index = instruments.indexOf(inst);
         const card = document.createElement('article');
         card.className = 'card';
-        card.onclick = () => openModal(index);
+        card.onclick = () => {
+          if (inst.pageUrl) {
+            window.location.href = inst.pageUrl;
+          } else {
+            openModal(index);
+          }
+        };
         card.innerHTML = `
           <div class="card-img-wrapper">
             <img src="${inst.image}" alt="${inst.name}" loading="lazy">
@@ -134,50 +139,10 @@
       document.getElementById('modal-img').src = item.image;
       document.getElementById('modal-desc').innerText = item.fullDesc;
 
-      let mediaHTML = '';
+      document.getElementById('modal-media').innerHTML = item.youtubeEmbed
+        ? `<iframe src="${item.youtubeEmbed}" title="Working Demonstration" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+        : '';
 
-      if (item.demoVideo) {
-        mediaHTML += `
-          <video controls autoplay loop muted playsinline style="width:100%; border-radius:8px; margin-bottom:1rem; border:1px solid #263a54;">
-            <source src="${item.demoVideo}" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-        `;
-      }
-
-      if (item.matlabNotes) {
-        mediaHTML += `
-          <p style="font-size:0.9rem; line-height:1.6; opacity:0.88; margin-bottom:0.85rem; padding:0.75rem 1rem; background:rgba(46,217,191,0.08); border-left:3px solid #2ed9bf; border-radius:4px;">
-            <strong>Builder Note:</strong> ${item.matlabNotes}
-          </p>
-        `;
-      }
-
-      if (item.sourceCode) {
-        mediaHTML += `
-          <p style="margin-bottom:1.25rem;">
-            <a href="${item.sourceCode}" target="_blank" style="display:inline-block; padding:0.55rem 1rem; background:#2ed9bf; color:#0b1623; font-weight:700; text-decoration:none; border-radius:6px; font-size:0.85rem;">
-              View MATLAB Source Code (${item.sourceCode})
-            </a>
-          </p>
-        `;
-      }
-
-      if (item.proofImage) {
-        mediaHTML += `
-          <h4 style="margin:1.25rem 0 0.5rem; font-size:0.85rem; letter-spacing:0.06em; color:#2ed9bf;">PROOF OF WORK: MATLAB WORKSPACE</h4>
-          <img src="${item.proofImage}" alt="MATLAB Online Workspace" style="width:100%; border-radius:8px; margin-bottom:1.25rem; border:1px solid #263a54;">
-        `;
-      }
-
-      if (item.youtubeEmbed) {
-        mediaHTML += `
-          <h4 style="margin:1.25rem 0 0.5rem; font-size:0.85rem; letter-spacing:0.06em; opacity:0.75;">REFERENCE VIDEO</h4>
-          <iframe src="${item.youtubeEmbed}" title="Working Demonstration" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        `;
-      }
-
-      document.getElementById('modal-media').innerHTML = mediaHTML;
       document.getElementById('modal').classList.add('open');
       document.body.style.overflow = 'hidden';
     }
@@ -192,7 +157,6 @@
       if (e.target.id === 'modal') closeModal();
     }
 
-    // Initialize
     renderGrid();
   </script>
 </body>
