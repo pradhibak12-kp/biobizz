@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KPBioBizz — Inside the ECG Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b111b;
+      --surface: #121c2c;
+      --surface-alt: #162438;
+      --border: #24354d;
+      --text: #eef4fa;
+      --muted: #9eb3c7;
+      --accent: #2ed9bf;
+      --accent-soft: rgba(46, 217, 191, 0.12);
+      --orange: #ff7340;
+      --yellow: #f5c542;
+      --red: #ff5c72;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 17, 27, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(46, 217, 191, 0.35);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 2.9rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero-sub {
+      font-size: 1.12rem;
+      color: #d6e4f2;
+      margin-bottom: 1.75rem;
+      max-width: 780px;
+    }
+
+    .hook-box {
+      background: linear-gradient(135deg, rgba(46, 217, 191, 0.08), rgba(22, 36, 56, 0.95));
+      border: 1px solid rgba(46, 217, 191, 0.3);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.35rem 1.6rem;
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+      color: #eaf3fb;
+    }
+
+    .hook-box strong { color: var(--accent); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.85rem;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.25rem;
+    }
+
+    p { color: #d1dfec; margin-bottom: 0.85rem; }
+
+    /* Interactive 4-Stage Flowchart */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .flow-step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: left;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .flow-step:hover, .flow-step.active {
+      border-color: var(--accent);
+      background: rgba(46, 217, 191, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .step-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .step-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .step-brief {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .flow-detail {
+      margin-top: 1rem;
+      padding: 1.1rem 1.25rem;
+      background: #0d1624;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      color: #dce9f5;
+    }
+
+    /* 3-Branch Clinical Importance */
+    .importance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .imp-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .imp-card.teal { border-top: 3px solid var(--accent); }
+    .imp-card.red { border-top: 3px solid var(--red); }
+    .imp-card.yellow { border-top: 3px solid var(--yellow); }
+
+    .imp-card h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.65rem;
+      text-transform: uppercase;
+    }
+
+    .imp-card.teal h3 { color: var(--accent); }
+    .imp-card.red h3 { color: var(--red); }
+    .imp-card.yellow h3 { color: var(--yellow); }
+
+    .imp-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+      color: #d1dfec;
+    }
+
+    .imp-card li { margin-bottom: 0.35rem; }
+
+    /* Media & Reference Image */
+    .img-frame {
+      margin-top: 1rem;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #080d14;
+    }
+
+    .img-frame img, .img-frame video {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .note {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--orange);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 1rem 0;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      background: var(--accent);
+      color: #08131d;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+
+    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* Live Oscilloscope Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      align-items: center;
+      margin: 1rem 0;
+      padding: 0.85rem 1rem;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+
+    .controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      color: #dce9f5;
+      font-weight: 600;
+    }
+
+    canvas {
+      width: 100%;
+      display: block;
+      background: #080d14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 640px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.75rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+
+    /* Country Filter Pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .pill {
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pill.active, .pill:hover {
+      background: var(--accent);
+      color: #08131d;
+      border-color: var(--accent);
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .feature-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .feature-item strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">KP<span>BioBizz</span></a>
+    <a class="back-link" href="index.html">&larr; Back to Archive</a>
+  </header>
+
+  <main class="container">
+    <span class="eyebrow">Diagnostic Instrumentation &bull; Class IIa Device</span>
+    <h1>Inside the ECG Machine</h1>
+    <p class="hero-sub">
+      From a tiny 1&nbsp;mV heartbeat sitting beneath your skin to a crisp 12-lead trace that saves lives in seconds—this is how the Electrocardiogram machine actually works, evolves, and fits into modern hospitals.
+    </p>
+
+    <div class="hook-box">
+      <strong>Think of it like this:</strong> Imagine trying to hear someone whisper across a busy hospital ward while a ceiling fan hums and someone breathes right beside the microphone. Your heartbeat is that tiny <strong>~1&nbsp;mV whisper</strong>. The ECG machine is the smart biomedical translator that strips away the room noise and turns every beat into a clear, life-saving graph.
+    </div>
+
+    <!-- 1. Interactive 4-Stage Signal Chain Flowchart -->
+    <section class="card">
+      <h2>1. The ECG Signal Chain: From Heartbeat to BPM</h2>
+      <p class="section-lead">Click any stage below to see how an ECG machine extracts a clean cardiac signal from real-world hospital noise.</p>
+
+      <div class="flow-grid" id="flow-buttons">
+        <button class="flow-step active" onclick="selectStage(0)">
+          <span class="step-num">01 &bull; Pickup</span>
+          <span class="step-title">Ag/AgCl Electrodes</span>
+          <span class="step-brief">0.5&ndash;5 mV skin pickup</span>
+        </button>
+        <button class="flow-step" onclick="selectStage(1)">
+          <span class="step-num">02 &bull; Boost</span>
+          <span class="step-title">Instrumentation Amp</span>
+          <span class="step-brief">1000&times; gain, high CMRR</span>
+        </button>
+        <button class="flow-step" onclick="selectStage(2)">
+          <span class="step-num">03 &bull; Clean</span>
+          <span class="step-title">Bandpass Filter</span>
+          <span class="step-brief">0.5&ndash;40 Hz noise removal</span>
+        </button>
+        <button class="flow-step" onclick="selectStage(3)">
+          <span class="step-num">04 &bull; Measure</span>
+          <span class="step-title">R-Peak &amp; BPM</span>
+          <span class="step-brief">60 / RR(avg) readout</span>
+        </button>
+      </div>
+
+      <div class="flow-detail" id="flow-detail">
+        <strong>01. Ag/AgCl Electrodes (0.5&ndash;5 mV Signal Pickup):</strong> Sticky silver/silver-chloride pads placed on the chest and limbs convert ionic body currents into tiny electrical voltages. Because skin impedance is high, this raw pickup is immediately mixed with 50/60&nbsp;Hz power-line hum and patient movement artifacts.
+      </div>
+    </section>
+
+    <!-- 2. Live Interactive ECG Simulator + MATLAB Proof -->
+    <section class="card">
+      <h2>2. Live ECG Signal Simulator &amp; MATLAB Proof</h2>
+      <p class="section-lead">Toggle the real-world hospital noise sources below to watch how a <strong>0.5&ndash;40&nbsp;Hz bandpass filter</strong> rescues the P&ndash;QRS&ndash;T wave.</p>
+
+      <div class="controls">
+        <label><input type="checkbox" id="toggle-mains" checked /> 50 Hz Room Hum</label>
+        <label><input type="checkbox" id="toggle-drift" checked /> Breathing Drift</label>
+        <label><input type="checkbox" id="toggle-filter" checked /> Apply 0.5&ndash;40 Hz Filter</label>
+        <label>HR: <input type="range" id="hr-slider" min="50" max="120" value="75" /> <span id="hr-val">75</span> BPM</label>
+      </div>
+
+      <canvas id="ecg-canvas" width="900" height="220"></canvas>
+
+      <h3 style="margin-top:1.5rem; margin-bottom:0.4rem; color:var(--text);">Recorded MATLAB Online Demo</h3>
+      <div class="img-frame">
+        <video controls autoplay loop muted playsinline>
+          <source src="kpbiobizz_ecg_demo.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+
+      <div class="note">
+        <strong>Builder Note:</strong> Implemented from scratch in MATLAB Online using pure FFT bandpass filtering (0.5&ndash;40&nbsp;Hz) and threshold-based R-peak detection&mdash;zero Signal Processing Toolbox dependencies.
+      </div>
+
+      <a class="btn" href="ecg_video.m" target="_blank">Download / View MATLAB Source (ecg_video.m)</a>
+
+      <h3 style="margin-top:1.5rem; margin-bottom:0.4rem; color:var(--text);">Proof of Work: MATLAB Workspace</h3>
+      <div class="img-frame">
+        <img src="ecg.png" alt="MATLAB Online Workspace screenshot" />
+      </div>
+    </section>
+
+    <!-- 3. Evolution of ECG (Reference Infographic) -->
+    <section class="card">
+      <h2>3. Evolution of the ECG Machine (1901 &ndash; 2026)</h2>
+      <p class="section-lead">
+        From Willem Einthoven&rsquo;s 270&nbsp;kg string galvanometer using salt-water buckets in 1901 to today&rsquo;s wireless, cloud-AI connected sensors.
+      </p>
+      <div class="img-frame">
+        <img
+          src="evolution_timeline.jpg"
+          alt="Evolution of the ECG Machine from 1901 to 2026: String Galvanometer, Rolling Cart & Strip-Chart, Digital & Microprocessor Era, and AI & Wireless Connected Era"
+          onerror="this.style.display='none'; document.getElementById('evo-fallback').style.display='block';"
+        />
+        <div id="evo-fallback" style="display:none; padding:1.5rem; text-align:center; color:var(--muted);">
+          Upload your reference timeline image as <strong style="color:var(--accent);">evolution_timeline.jpg</strong> into the same GitHub folder to display it here.
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Clinical Importance (3-Branch Flowchart) -->
+    <section class="card">
+      <h2>4. Why the ECG Machine Matters Clinically</h2>
+      <p class="section-lead">Key diagnostic applications in cardiology&mdash;captured non-invasively in under 60 seconds.</p>
+      <div class="importance-grid">
+        <div class="imp-card teal">
+          <h3>Arrhythmias</h3>
+          <ul>
+            <li>Atrial Fibrillation (AFib)</li>
+            <li>Tachycardia (rapid heart rate)</li>
+            <li>Bradycardia (slow heart rate)</li>
+            <li>Premature Ventricular Contractions (PVCs)</li>
+          </ul>
+        </div>
+        <div class="imp-card red">
+          <h3>Ischemia &amp; Heart Attack</h3>
+          <ul>
+            <li>ST-Segment Elevation (STEMI)</li>
+            <li>ST-Segment Depression (Ischemia)</li>
+            <li>T-Wave Inversion</li>
+            <li>Myocardial infarction localization</li>
+          </ul>
+        </div>
+        <div class="imp-card yellow">
+          <h3>Conduction &amp; Electrolytes</h3>
+          <ul>
+            <li>Bundle Branch Blocks (BBB)</li>
+            <li>Hyperkalemia &amp; Hypokalemia (K&#8314;)</li>
+            <li>QT Interval Prolongation</li>
+            <li>AV Node Conduction Blocks</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Top Brands Comparison -->
+    <section class="card">
+      <h2>5. Top ECG Brands &amp; Technical Comparison</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Brand &amp; Flagship Series</th>
+              <th>Origin</th>
+              <th>Core Algorithm</th>
+              <th>Workflow Highlights</th>
+              <th>Best-Fit Setting</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>GE HealthCare</strong><br />MAC 2000 / MAC 5500 HD</td>
+              <td>USA</td>
+              <td>Marquette 12SL</td>
+              <td>500&ndash;1,000 sps; Hookup Advisor lead check; MUSE EMR sync</td>
+              <td>Tertiary hospitals &amp; cardiology</td>
+            </tr>
+            <tr>
+              <td><strong>Philips Healthcare</strong><br />PageWriter TC35 / TC50 / TC70</td>
+              <td>Netherlands</td>
+              <td>Philips DXL 12/16-Lead</td>
+              <td>Up to 15&quot; touchscreen; color-coded anatomical lead map</td>
+              <td>ERs &amp; enterprise hospital networks</td>
+            </tr>
+            <tr>
+              <td><strong>Schiller AG</strong><br />Cardiovit AT-102 / CS-104</td>
+              <td>Switzerland</td>
+              <td>SCHILLER ETM &amp; ETM Sport</td>
+              <td>Compact rugged build; 20-min resting rhythm; stress ECG</td>
+              <td>Ambulatory clinics &amp; sports medicine</td>
+            </tr>
+            <tr>
+              <td><strong>Nihon Kohden</strong><br />Cardiofax M / ECG-1350K</td>
+              <td>Japan</td>
+              <td>ECAPS 12C</td>
+              <td>Simultaneous 12-lead acquisition; durable hardware</td>
+              <td>General wards &amp; ICUs</td>
+            </tr>
+            <tr>
+              <td><strong>Mindray</strong><br />BeneHeart R3 / R12</td>
+              <td>China</td>
+              <td>Glasgow 12-Lead</td>
+              <td>Fast boot-up; lightweight portable/trolley form factor</td>
+              <td>Value-focused hospitals &amp; clinics</td>
+            </tr>
+            <tr>
+              <td><strong>BPL Medical</strong><br />Cardiart 6208 / 9108 View</td>
+              <td>India</td>
+              <td>Automated interpretation</td>
+              <td>3- to 12-channel models; strong India-wide service</td>
+              <td>Indian clinics &amp; nursing homes</td>
+            </tr>
+            <tr>
+              <td><strong>Tricog Health</strong><br />VCardia / InstaECG</td>
+              <td>India</td>
+              <td>Cloud AI + Cardiologist</td>
+              <td>Cloud-connected 12-lead hardware or retrofit</td>
+              <td>Rural STEMI networks &amp; triage</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Live Multi-Country Price Graph + Table -->
+    <section class="card">
+      <h2>6. Approximate Cost Across Brands &amp; Countries</h2>
+      <p class="section-lead">Switch regions to compare approximate USD-equivalent pricing across India, USA, and Europe.</p>
+
+      <div class="pill-row">
+        <button class="pill active" onclick="setRegion('all', this)">All Regions (USD eq.)</button>
+        <button class="pill" onclick="setRegion('in', this)">India (&#8377; Lakhs)</button>
+        <button class="pill" onclick="setRegion('us', this)">USA ($ USD)</button>
+        <button class="pill" onclick="setRegion('eu', this)">Europe (&euro; EUR)</button>
+      </div>
+
+      <canvas id="price-canvas" width="900" height="300"></canvas>
+
+      <div class="table-wrap" style="margin-top:1.5rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>Brand / Model Tier</th>
+              <th>Channel Type</th>
+              <th>India (INR)</th>
+              <th>USA (USD)</th>
+              <th>Europe (EUR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Contec ECG-300G / Entry 3-Ch</td>
+              <td>3-Channel Resting</td>
+              <td>~&#8377;25,000 &ndash; &#8377;35,000</td>
+              <td>~$350 &ndash; $550</td>
+              <td>~&euro;320 &ndash; &euro;500</td>
+            </tr>
+            <tr>
+              <td>BPL Cardiart 9108 / 9108D</td>
+              <td>12-Channel Resting</td>
+              <td>~&#8377;85,000 &ndash; &#8377;1,05,000</td>
+              <td>~$1,100 &ndash; $1,400</td>
+              <td>~&euro;1,000 &ndash; &euro;1,300</td>
+            </tr>
+            <tr>
+              <td>Mindray BeneHeart R12</td>
+              <td>12-Channel Resting</td>
+              <td>~&#8377;85,000 &ndash; &#8377;1,45,000</td>
+              <td>~$1,500 &ndash; $2,400</td>
+              <td>~&euro;1,400 &ndash; &euro;2,200</td>
+            </tr>
+            <tr>
+              <td>Schiller Cardiovit AT-102</td>
+              <td>12-Channel Resting</td>
+              <td>~&#8377;1,40,000 &ndash; &#8377;2,10,000</td>
+              <td>~$2,200 &ndash; $3,200</td>
+              <td>~&euro;2,000 &ndash; &euro;2,900</td>
+            </tr>
+            <tr>
+              <td>GE HealthCare MAC 2000</td>
+              <td>12-Channel Resting</td>
+              <td>~&#8377;1,60,000 &ndash; &#8377;2,50,000</td>
+              <td>~$2,500 &ndash; $3,800</td>
+              <td>~&euro;2,300 &ndash; &euro;3,500</td>
+            </tr>
+            <tr>
+              <td>Philips PageWriter TC70 / GE MAC 5500</td>
+              <td>Flagship 12-Lead</td>
+              <td>~&#8377;4,00,000 &ndash; &#8377;5,50,000</td>
+              <td>~$5,500 &ndash; $8,500+</td>
+              <td>~&euro;5,000 &ndash; &euro;7,800+</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. Next-Gen Features -->
+    <section class="card">
+      <h2>7. Next-Gen Features to Add</h2>
+      <div class="feature-list">
+        <div class="feature-item">
+          <strong>Live Electrode &amp; Reversal Alert</strong>
+          Flags dry gel, loose clamps, or swapped RA/LA leads on screen before printing—reducing repeat ECGs.
+        </div>
+        <div class="feature-item">
+          <strong>Offline Edge-AI STEMI Triage</strong>
+          Runs lightweight arrhythmia detection directly on the device so rural clinics without stable internet still get alerts.
+        </div>
+        <div class="feature-item">
+          <strong>One-Tap WhatsApp / ABHA / HL7 Export</strong>
+          Generates crisp QR/PDF reports alongside thermal strips for instant Cath Lab referrals.
+        </div>
+        <div class="feature-item">
+          <strong>Adaptive Motion &amp; 50 Hz Filtering</strong>
+          Switches dynamically between diagnostic (0.05&ndash;150&nbsp;Hz) and monitoring (0.5&ndash;40&nbsp;Hz) bands during transport.
+        </div>
+        <div class="feature-item">
+          <strong>Hot-Swappable Battery Pack</strong>
+          Supports 200+ ECGs per charge for power-unstable clinics and mobile cardiac screening camps.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built by Pradhiba K &bull; KPBioBizz Biomedical Instruments Archive
+    </footer>
+  </main>
+
+  <script>
+    // 1. Interactive Signal Chain Flowchart
+    const stageDetails = [
+      '<strong>01. Ag/AgCl Electrodes (0.5&ndash;5 mV Signal Pickup):</strong> Sticky silver/silver-chloride pads placed on the chest and limbs convert ionic body currents into tiny electrical voltages. Because skin impedance is high, this raw pickup is immediately mixed with 50/60&nbsp;Hz power-line hum and patient movement artifacts.',
+      '<strong>02. Instrumentation Amplifier (High CMRR Amplification):</strong> Boosts micro-volt cardiac signals up to 1000&times; gain while using a high Common-Mode Rejection Ratio (CMRR &gt; 100 dB) to cancel identical ambient noise picked up on both arms.',
+      '<strong>03. Bandpass Filter (0.5&ndash;40 Hz Noise Removal):</strong> A high-pass cutoff at 0.5&nbsp;Hz strips slow breathing baseline wander, while a low-pass cutoff at 40&nbsp;Hz removes muscle tremor and 50&nbsp;Hz AC hum—recovering a clean P&ndash;QRS&ndash;T waveform.',
+      '<strong>04. R-Peak Detection &amp; BPM Calculation:</strong> Locates the sharp R-wave spikes, measures the time gap (R&ndash;R interval) between consecutive beats, and computes live heart rate using BPM = 60 / RR(avg).'
+    ];
+
+    function selectStage(idx) {
+      document.querySelectorAll('.flow-step').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+      document.getElementById('flow-detail').innerHTML = stageDetails[idx];
+    }
+
+    // 2. Live ECG Oscilloscope Canvas
+    const ecgCanvas = document.getElementById('ecg-canvas');
+    const ectx = ecgCanvas.getContext('2d');
+    const hrSlider = document.getElementById('hr-slider');
+    const hrVal = document.getElementById('hr-val');
+    const toggleMains = document.getElementById('toggle-mains');
+    const toggleDrift = document.getElementById('toggle-drift');
+    const toggleFilter = document.getElementById('toggle-filter');
+    let phase = 0;
+
+    hrSlider.addEventListener('input', () => { hrVal.textContent = hrSlider.value; });
+
+    function pqrst(t, period) {
+      const x = ((t % period) + period) % period;
+      const g = (c, w, a) => a * Math.exp(-Math.pow(x - c, 2) / (2 * w * w));
+      return g(0.18, 0.025, 0.14) + g(0.28, 0.011, -0.15) + g(0.31, 0.013, 1.15) + g(0.34, 0.012, -0.26) + g(0.55, 0.045, 0.30);
+    }
+
+    function drawECG() {
+      const w = ecgCanvas.width, h = ecgCanvas.height;
+      ectx.fillStyle = '#080d14';
+      ectx.fillRect(0, 0, w, h);
+
+      // Subtle grid
+      ectx.strokeStyle = 'rgba(46, 217, 191, 0.08)';
+      ectx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 30) { ectx.beginPath(); ectx.moveTo(gx, 0); ectx.lineTo(gx, h); ectx.stroke(); }
+      for (let gy = 0; gy < h; gy += 30) { ectx.beginPath(); ectx.moveTo(0, gy); ectx.lineTo(w, gy); ectx.stroke(); }
+
+      const hr = parseFloat(hrSlider.value);
+      const period = 60 / hr;
+      const filtered = toggleFilter.checked;
+      const mains = toggleMains.checked;
+      const drift = toggleDrift.checked;
+
+      ectx.strokeStyle = filtered ? '#2ed9bf' : '#ff7340';
+      ectx.lineWidth = 2.4;
+      ectx.beginPath();
+      for (let px = 0; px < w; px++) {
+        const t = phase + (px / w) * 3.5;
+        let y = pqrst(t, period);
+        if (!filtered) {
+          if (mains) y += 0.18 * Math.sin(2 * Math.PI * 50 * t);
+          if (drift) y += 0.28 * Math.sin(2 * Math.PI * 0.35 * t);
+        }
+        const py = h * 0.62 - y * 75;
+        if (px === 0) ectx.moveTo(px, py); else ectx.lineTo(px, py);
+      }
+      ectx.stroke();
+
+      phase += 0.012;
+      requestAnimationFrame(drawECG);
+    }
+    drawECG();
+
+    // 3. Multi-Country Price Comparison Canvas Chart
+    const priceCanvas = document.getElementById('price-canvas');
+    const pctx = priceCanvas.getContext('2d');
+    const brands = ['Entry 3-Ch', 'BPL 9108', 'Mindray R12', 'Schiller AT-102', 'GE MAC 2000', 'Philips TC70'];
+    const dataSets = {
+      all: {
+        label: 'Approx. Midpoint Price (USD Equivalent)',
+        series: [
+          { name: 'India', color: '#2ed9bf', values: [360, 1140, 1380, 2100, 2460, 5700] },
+          { name: 'USA', color: '#ff7340', values: [450, 1250, 1950, 2700, 3150, 7000] },
+          { name: 'Europe', color: '#f5c542', values: [440, 1240, 1940, 2650, 3130, 6900] }
+        ]
+      },
+      in: {
+        label: 'India Approx. Price (₹ Lakhs)',
+        series: [{ name: 'India (₹ Lakhs)', color: '#2ed9bf', values: [0.30, 0.95, 1.15, 1.75, 2.05, 4.75] }]
+      },
+      us: {
+        label: 'USA Approx. Price ($ USD)',
+        series: [{ name: 'USA ($)', color: '#ff7340', values: [450, 1250, 1950, 2700, 3150, 7000] }]
+      },
+      eu: {
+        label: 'Europe Approx. Price (€ EUR)',
+        series: [{ name: 'Europe (€)', color: '#f5c542', values: [410, 1150, 1800, 2450, 2900, 6400] }]
+      }
+    };
+
+    function drawPrices(region) {
+      const ds = dataSets[region];
+      const w = priceCanvas.width, h = priceCanvas.height;
+      const padL = 62, padR = 24, padT = 42, padB = 54;
+      pctx.fillStyle = '#080d14';
+      pctx.fillRect(0, 0, w, h);
+
+      const maxVal = Math.max(...ds.series.flatMap(s => s.values)) * 1.15;
+      pctx.fillStyle = '#eef4fa';
+      pctx.font = 'bold 13px Plus Jakarta Sans, sans-serif';
+      pctx.fillText(ds.label, padL, 24);
+
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const groupW = plotW / brands.length;
+      const barW = Math.min(28, (groupW - 18) / ds.series.length);
+
+      // Axes & horizontal grid
+      pctx.strokeStyle = '#24354d';
+      pctx.font = '11px Plus Jakarta Sans, sans-serif';
+      pctx.fillStyle = '#9eb3c7';
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + plotH - (plotH * i) / 4;
+        pctx.beginPath(); pctx.moveTo(padL, y); pctx.lineTo(w - padR, y); pctx.stroke();
+        const v = (maxVal * i) / 4;
+        pctx.fillText(region === 'in' ? v.toFixed(1) + 'L' : Math.round(v), 12, y + 4);
+      }
+
+      brands.forEach((b, bi) => {
+        const gx = padL + bi * groupW + (groupW - barW * ds.series.length) / 2;
+        ds.series.forEach((s, si) => {
+          const val = s.values[bi];
+          const bh = (val / maxVal) * plotH;
+          const x = gx + si * barW;
+          const y = padT + plotH - bh;
+          pctx.fillStyle = s.color;
+          pctx.fillRect(x, y, barW - 3, bh);
+        });
+        pctx.fillStyle = '#d1dfec';
+        pctx.font = '11px Plus Jakarta Sans, sans-serif';
+        pctx.textAlign = 'center';
+        pctx.fillText(b, padL + bi * groupW + groupW / 2, h - 28);
+        pctx.textAlign = 'left';
+      });
+
+      // Legend
+      let lx = w - padR - 230;
+      ds.series.forEach((s) => {
+        pctx.fillStyle = s.color;
+        pctx.fillRect(lx, 14, 10, 10);
+        pctx.fillStyle = '#d1dfec';
+        pctx.font = '11px Plus Jakarta Sans, sans-serif';
+        pctx.fillText(s.name, lx + 15, 23);
+        lx += 75;
+      });
+    }
+
+    function setRegion(region, btn) {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      drawPrices(region);
+    }
+
+    drawPrices('all');
+  </script>
+</body>
+</html>
