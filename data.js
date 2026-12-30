@@ -17,10 +17,9 @@ const instruments = [
     primarySignal: "Fluid Flow & Hydrostatic Pressure",
     components: "Dialyzer (Artificial Kidney), Peristaltic Pump, Heparin Pump, Air Detector",
     riskClass: "Class IIb / III Device",
-    image: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80",
-    shortDesc: "Filters waste products and excess water from blood when kidneys can no longer perform the function.",
-    fullDesc: "Blood drawn from the patient passes through a semi-permeable dialyzer membrane. Counter-current flow of blood and dialysate fluid optimizes the concentration gradient, removing urea, creatinine, and free water via diffusion and ultrafiltration before returning safe blood to the patient.",
-    youtubeEmbed: "https://www.youtube.com/embed/f3P4p42qU3c"
+    image: "hemodialysis-evolution.png",
+    pageUrl: "hemodialysis.html",
+    shortDesc: "Filters waste products and excess water from blood when kidneys can no longer perform the function."
   },
   {
     name: "Pulse Oximeter",
