@@ -6,7 +6,7 @@ const instruments = [
     primarySignal: "Bioelectric Potential (mV)",
     components: "Ag/AgCl Electrodes, Differential Amplifier, Bandpass Filter (0.5–40 Hz)",
     riskClass: "Class IIa Device",
-    image: "ecg.png",
+    image: "ecg-cover.png",
     pageUrl: "ecg.html",
     shortDesc: "Records the electrical activity of the heart over time using electrodes placed on the skin."
   },
@@ -17,7 +17,7 @@ const instruments = [
     primarySignal: "Fluid Flow & Hydrostatic Pressure",
     components: "Dialyzer (Artificial Kidney), Peristaltic Pump, Heparin Pump, Air Detector",
     riskClass: "Class IIb / III Device",
-    image: "hemodialysis-evolution.png",
+    image: "hemo-cover.png",
     pageUrl: "hemodialysis.html",
     shortDesc: "Filters waste products and excess water from blood when kidneys can no longer perform the function."
   },
