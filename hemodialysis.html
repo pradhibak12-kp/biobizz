@@ -1,174 +1,859 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hemodialysis Machine — KPBioBizz</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KPBioBizz — Inside the Hemodialysis Machine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <style>
-    .device-page { max-width: 1000px; margin: 0 auto; padding: 24px 20px 60px; font-family: 'Plus Jakarta Sans', sans-serif; }
-    .back-link { display: inline-block; margin-bottom: 18px; color: #162A3A; font-weight: 600; text-decoration: none; font-size: 14px; }
-    .back-link:hover { text-decoration: underline; }
-    .hero-card { background: #162A3A; color: #FFFFFF; border-radius: 16px; padding: 28px 26px; margin-bottom: 24px; }
-    .hero-card .tag-pill { display: inline-block; background: #4FA3A5; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 10px; }
-    .hero-card h2 { margin: 0 0 10px; font-size: 28px; font-weight: 800; }
-    .hero-card p.hook { margin: 0; font-size: 16px; line-height: 1.6; color: #E2EEF2; }
-    .section-card { background: #FFFFFF; border: 1px solid #DDE5EA; border-radius: 14px; padding: 22px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(22, 42, 58, 0.04); }
-    .section-card h3 { margin: 0 0 14px; font-size: 17px; color: #162A3A; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
-    .mindmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
-    .mm-card { background: #F6F7F5; border-radius: 10px; padding: 14px; border-left: 4px solid #162A3A; }
-    .mm-card.blood { border-left-color: #D64545; }
-    .mm-card.dialyzer { border-left-color: #7B5EA7; }
-    .mm-card.dialysate { border-left-color: #2B7CB3; }
-    .mm-card.safety { border-left-color: #D9822B; }
-    .mm-card h4 { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: #162A3A; }
-    .mm-card ul { margin: 0; padding-left: 16px; font-size: 13px; line-height: 1.5; color: #334A5C; }
-    .evo-img { width: 100%; border-radius: 10px; border: 1px solid #DDE5EA; display: block; }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #E6ECF0; }
-    th { background: #F1F5F7; color: #162A3A; font-weight: 800; font-size: 12px; text-transform: uppercase; }
-    .pm-callout { margin-top: 14px; background: #FFF8EE; border-left: 4px solid #D9822B; padding: 12px 14px; border-radius: 6px; font-size: 13.5px; color: #3A3228; line-height: 1.5; }
-    .alarm-list { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; color: #2C3E50; }
+    :root {
+      --bg: #0b111b;
+      --surface: #121c2c;
+      --surface-alt: #162438;
+      --border: #24354d;
+      --text: #eef4fa;
+      --muted: #9eb3c7;
+      --accent: #2ed9bf;
+      --accent-soft: rgba(46, 217, 191, 0.12);
+      --orange: #ff7340;
+      --yellow: #f5c542;
+      --red: #ff5c72;
+      --blue: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 17, 27, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .back-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(46, 217, 191, 0.35);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 2.9rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero-sub {
+      font-size: 1.12rem;
+      color: #d6e4f2;
+      margin-bottom: 1.75rem;
+      max-width: 780px;
+    }
+
+    .hook-box {
+      background: linear-gradient(135deg, rgba(46, 217, 191, 0.08), rgba(22, 36, 56, 0.95));
+      border: 1px solid rgba(46, 217, 191, 0.3);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.35rem 1.6rem;
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+      color: #eaf3fb;
+    }
+
+    .hook-box strong { color: var(--accent); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.85rem;
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.25rem;
+    }
+
+    p { color: #d1dfec; margin-bottom: 0.85rem; }
+
+    /* Interactive 4-Branch Mind Map */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .flow-step {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: left;
+      color: var(--text);
+      font-family: inherit;
+    }
+
+    .flow-step:hover, .flow-step.active {
+      border-color: var(--accent);
+      background: rgba(46, 217, 191, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .step-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .step-title {
+      font-size: 1rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .step-brief {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .flow-detail {
+      margin-top: 1rem;
+      padding: 1.1rem 1.25rem;
+      background: #0d1624;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      font-size: 0.94rem;
+      color: #dce9f5;
+    }
+
+    /* Interactive Dual-Circuit SVG Flowchart */
+    .flow-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .flow-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .flow-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.4rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .flow-btn:hover { color: var(--text); border-color: var(--accent); }
+    .flow-btn.pause { background: #1e293b; color: var(--text); border-color: #334155; }
+    .flow-btn.both.active { background: var(--accent); color: #08131d; border-color: var(--accent); }
+    .flow-btn.blood.active { background: var(--red); color: #08131d; border-color: var(--red); }
+    .flow-btn.dialysate.active { background: var(--blue); color: #08131d; border-color: var(--blue); }
+
+    .flow-canvas {
+      background: #080d14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      overflow-x: auto;
+    }
+
+    .blood-path {
+      stroke: var(--red);
+      stroke-width: 4;
+      fill: none;
+      stroke-dasharray: 10 8;
+      animation: flowForward 1s linear infinite;
+      transition: opacity 0.25s ease;
+    }
+
+    .dialysate-path {
+      stroke: var(--blue);
+      stroke-width: 4;
+      fill: none;
+      stroke-dasharray: 10 8;
+      animation: flowForward 1s linear infinite;
+      transition: opacity 0.25s ease;
+    }
+
+    .dialysate-up {
+      stroke: var(--blue);
+      stroke-width: 4;
+      fill: none;
+      stroke-dasharray: 10 8;
+      animation: flowReverse 1s linear infinite;
+      transition: opacity 0.25s ease;
+    }
+
+    .roller-spin {
+      transform-origin: 215px 95px;
+      animation: spinPump 3s linear infinite;
+    }
+
+    .paused .blood-path,
+    .paused .dialysate-path,
+    .paused .dialysate-up,
+    .paused .roller-spin {
+      animation-play-state: paused;
+    }
+
+    .dimmed { opacity: 0.16; }
+
+    @keyframes flowForward { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+    @keyframes flowReverse { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 36; } }
+    @keyframes spinPump { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* Media & Reference Image */
+    .img-frame {
+      margin-top: 1rem;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #080d14;
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 3-Branch Alarms & PM Grid */
+    .importance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .imp-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .imp-card.teal { border-top: 3px solid var(--accent); }
+    .imp-card.red { border-top: 3px solid var(--red); }
+    .imp-card.yellow { border-top: 3px solid var(--yellow); }
+
+    .imp-card h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.65rem;
+      text-transform: uppercase;
+    }
+
+    .imp-card.teal h3 { color: var(--accent); }
+    .imp-card.red h3 { color: var(--red); }
+    .imp-card.yellow h3 { color: var(--yellow); }
+
+    .imp-card ul {
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+      color: #d1dfec;
+    }
+
+    .imp-card li { margin-bottom: 0.35rem; }
+
+    .note {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--orange);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 1rem 0 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 640px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.75rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+
+    /* Country Filter Pills & Price Canvas */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .pill {
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pill.active, .pill:hover {
+      background: var(--accent);
+      color: #08131d;
+      border-color: var(--accent);
+    }
+
+    canvas {
+      width: 100%;
+      display: block;
+      background: #080d14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .feature-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+    }
+
+    .feature-item strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 3rem;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Same KPBioBizz Header -->
-  <header class="header">
-    <div class="brand">
-      <h1>KPBioBizz</h1>
-      <span class="sub">BIOMEDICAL INSTRUMENTS ARCHIVE</span>
-    </div>
-    <div class="counter">LIFE SUPPORT DEEP-DIVE</div>
+  <header class="topbar">
+    <a class="brand" href="index.html">KP<span>BioBizz</span></a>
+    <a class="back-link" href="index.html">&larr; Back to Archive</a>
   </header>
 
-  <main class="device-page">
-    <a href="index.html" class="back-link">&larr; Back to All Instruments</a>
+  <main class="container">
+    <span class="eyebrow">Life Support Instrumentation &bull; Class IIb / III Device</span>
+    <h1>Inside the Hemodialysis Machine</h1>
+    <p class="hero-sub">
+      From a rotating wooden drum in 1943 to today&rsquo;s microprocessor-controlled artificial kidney&mdash;this is how hemodialysis cleans blood outside the body, guards against air bubbles, and fits into modern hospitals.
+    </p>
 
-    <!-- Hook Intro -->
-    <section class="hero-card">
-      <span class="tag-pill">Life Support</span>
-      <h2>Hemodialysis Machine</h2>
-      <p class="hook">
-        <strong>Imagine your blood leaving your body, getting deep-cleaned outside, and returning—all while you sit in a chair for four hours.</strong><br>
-        When a patient’s kidneys can no longer filter waste and extra fluid, this machine steps in as an artificial kidney—pumping blood through a microscopic filter, washing away toxins, balancing salts, and watching for tiny air bubbles or leaks every second along the way.
-      </p>
+    <div class="hook-box">
+      <strong>Think of it like this:</strong> Imagine your blood leaving your body, getting deep-cleaned outside, and returning&mdash;all while you sit in a chair for four hours. When a patient&rsquo;s kidneys can no longer filter waste and extra fluid, the hemodialysis machine steps in as an <strong>artificial kidney</strong>: pumping blood through a microscopic filter, washing away toxins, balancing salts, and watching for tiny air bubbles or leaks every second along the way.
+    </div>
+
+    <!-- 1. Interactive 4-Branch Mind Map -->
+    <section class="card">
+      <h2>1. System Mind Map: The 4 Core Subsystems</h2>
+      <p class="section-lead">Click any branch below to explore how the dual-circuit artificial kidney keeps blood clean and safe.</p>
+
+      <div class="flow-grid" id="flow-buttons">
+        <button class="flow-step active" onclick="selectStage(0)">
+          <span class="step-num">01 &bull; Blood Side</span>
+          <span class="step-title">Blood Circuit</span>
+          <span class="step-brief">Roller pump &amp; heparin</span>
+        </button>
+        <button class="flow-step" onclick="selectStage(1)">
+          <span class="step-num">02 &bull; The Filter</span>
+          <span class="step-title">Hollow-Fiber Dialyzer</span>
+          <span class="step-brief">Counter-current exchange</span>
+        </button>
+        <button class="flow-step" onclick="selectStage(2)">
+          <span class="step-num">03 &bull; Fluid Side</span>
+          <span class="step-title">Dialysate Circuit</span>
+          <span class="step-brief">RO water + acid / bicarb</span>
+        </button>
+        <button class="flow-step" onclick="selectStage(3)">
+          <span class="step-num">04 &bull; Protection</span>
+          <span class="step-title">Safety Sensors</span>
+          <span class="step-brief">Air, blood leak &amp; TMP</span>
+        </button>
+      </div>
+
+      <div class="flow-detail" id="flow-detail">
+        <strong>01. Blood Circuit (200&ndash;500 mL/min):</strong> Draws blood from the patient&rsquo;s AV fistula using a peristaltic roller pump that squeezes tubing externally without touching blood. A heparin pump infuses anticoagulant to prevent clotting inside the circuit, while arterial and venous drip chambers trap pressure spikes and bubbles.
+      </div>
     </section>
 
-    <!-- Mind Map (4-Card Grid) -->
-    <section class="section-card">
-      <h3>System Mind Map</h3>
-      <div class="mindmap-grid">
-        <div class="mm-card blood">
-          <h4>BLOOD CIRCUIT</h4>
+    <!-- 2. Interactive Dual-Circuit Flowchart -->
+    <section class="card">
+      <div class="flow-header">
+        <div>
+          <h2>2. Interactive Dual-Circuit Flowchart</h2>
+          <p class="section-lead" style="margin-bottom:0;">Watch counter-current flow in action: blood travels down while fresh dialysate travels up inside the dialyzer.</p>
+        </div>
+        <div class="flow-controls">
+          <button class="flow-btn pause" id="pauseBtn" onclick="toggleFlow()">Pause Flow</button>
+          <button class="flow-btn both active" onclick="highlightCircuit('both', this)">Show Both</button>
+          <button class="flow-btn blood" onclick="highlightCircuit('blood', this)">Highlight Blood</button>
+          <button class="flow-btn dialysate" onclick="highlightCircuit('dialysate', this)">Highlight Dialysate</button>
+        </div>
+      </div>
+
+      <div class="flow-canvas" id="flowContainer">
+        <svg viewBox="0 0 880 380" width="100%" height="auto">
+          <text x="210" y="28" fill="#ff5c72" font-size="13" font-weight="800" text-anchor="middle">RED: BLOOD CIRCUIT</text>
+          <text x="670" y="28" fill="#38bdf8" font-size="13" font-weight="800" text-anchor="middle">BLUE: DIALYSATE CIRCUIT</text>
+
+          <!-- Blood Circuit Lines -->
+          <g class="circuit-blood">
+            <path d="M 105 140 L 105 95 L 185 95" class="blood-path"/>
+            <path d="M 245 95 L 405 95 L 405 130" class="blood-path"/>
+            <path d="M 418 140 L 418 265" class="blood-path"/>
+            <path d="M 405 275 L 405 315 L 105 315 L 105 230" class="blood-path"/>
+          </g>
+
+          <!-- Dialysate Circuit Lines -->
+          <g class="circuit-dialysate">
+            <path d="M 795 95 L 690 95 L 690 130" class="dialysate-path"/>
+            <path d="M 690 225 L 690 315 L 475 315 L 475 270" class="dialysate-path"/>
+            <path d="M 462 265 L 462 140" class="dialysate-up"/>
+            <path d="M 475 130 L 475 60 L 820 60 L 820 305" class="dialysate-path"/>
+          </g>
+
+          <!-- Patient -->
+          <rect x="25" y="140" width="130" height="90" rx="10" fill="#121c2c" stroke="#ff5c72" stroke-width="2"/>
+          <text x="90" y="175" font-size="12" font-weight="800" fill="#eef4fa" text-anchor="middle">PATIENT</text>
+          <text x="90" y="193" font-size="10.5" fill="#9eb3c7" text-anchor="middle">AV Fistula Access</text>
+          <text x="90" y="210" font-size="10" font-weight="700" fill="#ff5c72" text-anchor="middle">200–500 mL/min</text>
+
+          <!-- Roller Pump -->
+          <circle cx="215" cy="95" r="30" fill="#23141b" stroke="#ff5c72" stroke-width="2.5"/>
+          <g class="roller-spin">
+            <line x1="196" y1="95" x2="234" y2="95" stroke="#eef4fa" stroke-width="3"/>
+            <circle cx="196" cy="95" r="5.5" fill="#ff5c72"/>
+            <circle cx="234" cy="95" r="5.5" fill="#ff5c72"/>
+          </g>
+          <text x="215" y="142" font-size="11.5" font-weight="800" fill="#eef4fa" text-anchor="middle">Roller Pump</text>
+
+          <!-- Heparin Pump -->
+          <rect x="285" y="52" width="95" height="32" rx="7" fill="#121c2c" stroke="#24354d" stroke-width="1.8"/>
+          <text x="332" y="72" font-size="11" font-weight="700" fill="#eef4fa" text-anchor="middle">Heparin Pump</text>
+          <line x1="332" y1="84" x2="332" y2="95" stroke="#9eb3c7" stroke-width="2"/>
+
+          <!-- Dialyzer -->
+          <rect x="390" y="130" width="100" height="145" rx="16" fill="#122332" stroke="#2ed9bf" stroke-width="2.5"/>
+          <text x="440" y="192" font-size="12" font-weight="800" fill="#eef4fa" text-anchor="middle">DIALYZER</text>
+          <text x="440" y="209" font-size="10.5" fill="#9eb3c7" text-anchor="middle">Hollow Fibers</text>
+          <text x="440" y="226" font-size="10" font-weight="700" fill="#2ed9bf" text-anchor="middle">(Counter-Current)</text>
+
+          <!-- Air Detector -->
+          <rect x="190" y="292" width="130" height="46" rx="8" fill="#1f1b10" stroke="#f5c542" stroke-width="2"/>
+          <text x="255" y="311" font-size="11" font-weight="800" fill="#eef4fa" text-anchor="middle">Air Detector</text>
+          <text x="255" y="327" font-size="10" fill="#f5c542" text-anchor="middle">+ Venous Line Clamp</text>
+
+          <!-- Blood Leak Detector -->
+          <rect x="575" y="38" width="135" height="44" rx="8" fill="#1f1b10" stroke="#f5c542" stroke-width="2"/>
+          <text x="642" y="57" font-size="11" font-weight="800" fill="#eef4fa" text-anchor="middle">Blood Leak</text>
+          <text x="642" y="72" font-size="10" fill="#f5c542" text-anchor="middle">Optical Detector</text>
+
+          <!-- RO Water -->
+          <rect x="755" y="75" width="110" height="42" rx="8" fill="#121c2c" stroke="#24354d" stroke-width="1.8"/>
+          <text x="810" y="93" font-size="11" font-weight="800" fill="#eef4fa" text-anchor="middle">RO Water</text>
+          <text x="810" y="108" font-size="10" fill="#9eb3c7" text-anchor="middle">+ Acid / Bicarb</text>
+
+          <!-- Proportioning & Heater -->
+          <rect x="615" y="130" width="150" height="42" rx="8" fill="#121c2c" stroke="#24354d" stroke-width="1.8"/>
+          <text x="690" y="148" font-size="11" font-weight="800" fill="#eef4fa" text-anchor="middle">Proportioning</text>
+          <text x="690" y="163" font-size="10" fill="#9eb3c7" text-anchor="middle">&amp; Heater (~37°C)</text>
+
+          <!-- Conductivity Check -->
+          <rect x="615" y="185" width="150" height="42" rx="8" fill="#121c2c" stroke="#24354d" stroke-width="1.8"/>
+          <text x="690" y="203" font-size="11" font-weight="800" fill="#eef4fa" text-anchor="middle">Conductivity</text>
+          <text x="690" y="218" font-size="10" fill="#9eb3c7" text-anchor="middle">&amp; Temp Check</text>
+
+          <!-- Drain -->
+          <rect x="775" y="305" width="90" height="36" rx="8" fill="#121c2c" stroke="#24354d" stroke-width="1.8"/>
+          <text x="820" y="327" font-size="11" font-weight="800" fill="#9eb3c7" text-anchor="middle">DRAIN</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 3. Evolution Timeline -->
+    <section class="card">
+      <h2>3. Evolution of the Hemodialysis Machine (1943 &ndash; 2026)</h2>
+      <p class="section-lead">
+        From Willem Kolff&rsquo;s 1943 rotating wooden drum kidney wrapped in cellophane tubing to modern microprocessor-controlled online HDF systems.
+      </p>
+      <div class="img-frame">
+        <img
+          src="hemodialysis-evolution.png"
+          alt="Evolution of the Hemodialysis Machine from 1943 to 2026"
+          onerror="this.style.display='none'; document.getElementById('evo-fallback').style.display='block';"
+        />
+        <div id="evo-fallback" style="display:none; padding:1.5rem; text-align:center; color:var(--muted);">
+          Upload your 4-panel timeline image as <strong style="color:var(--accent);">hemodialysis-evolution.png</strong> into the same GitHub folder to display it here.
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Core Parts & Common Alarms -->
+    <section class="card">
+      <h2>4. Key Components, Common Alarms &amp; PM Checks</h2>
+      <p class="section-lead">What biomedical engineers monitor before, during, and after every 4-hour dialysis session.</p>
+      <div class="importance-grid">
+        <div class="imp-card teal">
+          <h3>Core Subsystems</h3>
           <ul>
-            <li>Access from AV fistula</li>
-            <li>Roller pump (200–500 mL/min)</li>
-            <li>Heparin pump (prevents clotting)</li>
-            <li>Arterial &amp; venous traps</li>
+            <li>Peristaltic Roller Pump (~200&ndash;500 mL/min)</li>
+            <li>Hollow-Fiber Dialyzer (diffusion &amp; UF)</li>
+            <li>Proportioning Pump &amp; Heater (~36&ndash;37&deg;C)</li>
+            <li>Heparin Anticoagulation Pump</li>
           </ul>
         </div>
-        <div class="mm-card dialyzer">
-          <h4>THE DIALYZER</h4>
+        <div class="imp-card red">
+          <h3>Common Alarms</h3>
           <ul>
-            <li>Thousands of hollow fibers</li>
-            <li>Semi-permeable membrane</li>
-            <li>Counter-current flow</li>
-            <li>Diffusion + ultrafiltration</li>
+            <li><strong>Conductivity:</strong> Empty acid/bicarb jug or air in suction line</li>
+            <li><strong>TMP Alarm:</strong> Clotted dialyzer or kinked bloodline</li>
+            <li><strong>Air Detector:</strong> Foam/micro-bubbles in venous drip chamber</li>
+            <li><strong>Blood Leak:</strong> Trace hemoglobin from ruptured fiber</li>
           </ul>
         </div>
-        <div class="mm-card dialysate">
-          <h4>DIALYSATE CIRCUIT</h4>
+        <div class="imp-card yellow">
+          <h3>Routine PM Checks</h3>
           <ul>
-            <li>RO water + acid &amp; bicarb</li>
-            <li>Proportioning pump &amp; heater (~37°C)</li>
-            <li>Degassing chamber</li>
-            <li>Sends waste to drain</li>
-          </ul>
-        </div>
-        <div class="mm-card safety">
-          <h4>SAFETY SENSORS</h4>
-          <ul>
-            <li>Ultrasonic air bubble detector</li>
-            <li>Venous line clamp</li>
-            <li>Optical blood leak detector</li>
-            <li>Conductivity &amp; TMP monitors</li>
+            <li>Thermal / chemical disinfection cycles</li>
+            <li>Flow rate &amp; pressure sensor calibration</li>
+            <li>Electrical safety &amp; leakage current test</li>
+            <li>RO water quality (TDS &amp; endotoxins)</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- Evolution Timeline Card -->
-    <section class="section-card">
-      <h3>Evolution Timeline (1943 – 2026)</h3>
-      <img src="hemodialysis-evolution.png" alt="4-panel evolution timeline of the hemodialysis machine from 1943 to 2026" class="evo-img">
-    </section>
-
-    <!-- Key Parts & Sensors -->
-    <section class="section-card">
-      <h3>Core Parts &amp; Sensors</h3>
+    <!-- 5. Core Parts Matrix -->
+    <section class="card">
+      <h2>5. Core Parts &amp; Safety Sensors Matrix</h2>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Subsystem</th>
               <th>Component</th>
-              <th>Real-World Role</th>
+              <th>Real-World Engineering Role</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Blood Circuit</td><td>Peristaltic Roller Pump</td><td>Moves blood at ~200–500 mL/min without blood touching the pump.</td></tr>
-            <tr><td>Blood Circuit</td><td>Heparin Pump</td><td>Slowly adds blood thinner so blood doesn't clot inside tubing.</td></tr>
-            <tr><td>The Filter</td><td>Hollow-Fiber Dialyzer</td><td>Removes urea, creatinine, and excess fluid via diffusion &amp; ultrafiltration.</td></tr>
-            <tr><td>Dialysate Circuit</td><td>Proportioning Pump &amp; Heater</td><td>Mixes RO water + acid/bicarbonate concentrates and warms to ~36–37°C.</td></tr>
-            <tr><td>Safety (Blood)</td><td>Ultrasonic Air Detector</td><td>Clamps the venous line instantly if micro-bubbles are detected.</td></tr>
-            <tr><td>Safety (Dialysate)</td><td>Optical Blood Leak Detector</td><td>Watches spent dialysate for trace hemoglobin (ruptured fiber alert).</td></tr>
-            <tr><td>Safety (Balance)</td><td>Conductivity &amp; Pressure Sensors</td><td>Checks electrolyte balance and tracks TMP (Transmembrane Pressure).</td></tr>
+            <tr><td>Blood Circuit</td><td><strong>Peristaltic Roller Pump</strong></td><td>Moves blood at ~200&ndash;500 mL/min externally without blood ever touching mechanical parts.</td></tr>
+            <tr><td>Blood Circuit</td><td><strong>Heparin Pump</strong></td><td>Delivers controlled anticoagulant so blood does not clot inside the tubing.</td></tr>
+            <tr><td>The Filter</td><td><strong>Hollow-Fiber Dialyzer</strong></td><td>Removes urea, creatinine, and excess fluid using diffusion and ultrafiltration.</td></tr>
+            <tr><td>Dialysate Circuit</td><td><strong>Proportioning &amp; Heater</strong></td><td>Mixes RO water with acid/bicarbonate concentrates and warms fluid to ~36&ndash;37&deg;C.</td></tr>
+            <tr><td>Safety (Blood)</td><td><strong>Ultrasonic Air Detector</strong></td><td>Clamps the venous line instantly if micro-bubbles are detected.</td></tr>
+            <tr><td>Safety (Dialysate)</td><td><strong>Optical Blood Leak Detector</strong></td><td>Monitors spent dialysate for trace hemoglobin (catches ruptured fibers).</td></tr>
+            <tr><td>Safety (Balance)</td><td><strong>Conductivity &amp; TMP Sensors</strong></td><td>Verifies electrolyte balance and tracks transmembrane pressure across fibers.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- Pricing & Market Comparison -->
-    <section class="section-card">
-      <h3>Indicative Pricing &amp; Market Comparison (India)</h3>
-      <div class="table-wrap">
+    <!-- 6. Indicative Pricing & Market Tiers -->
+    <section class="card">
+      <h2>6. Indicative Pricing &amp; Market Tiers (India &amp; Global)</h2>
+      <p class="section-lead">Approximate market ranges across machine tiers—useful for clinical budgeting and MedTech PM analysis.</p>
+
+      <div class="pill-row">
+        <button class="pill active" onclick="setRegion('in', this)">India (&#8377; Lakhs)</button>
+        <button class="pill" onclick="setRegion('us', this)">Global Est. ($ USD)</button>
+      </div>
+
+      <canvas id="price-canvas" width="900" height="280"></canvas>
+
+      <div class="table-wrap" style="margin-top:1.5rem;">
         <table>
           <thead>
             <tr>
               <th>Tier / Category</th>
-              <th>Typical Brands</th>
+              <th>Typical Brands / Models</th>
               <th>Est. Price Range (INR)</th>
-              <th>Best Use Case</th>
+              <th>Best-Fit Setting</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>Standard Hemodialysis</td><td>Nipro, B. Braun (entry), Fresenius (older)</td><td>~₹5 Lakh – ₹8 Lakh</td><td>Small dialysis clinics, high-volume routine HD</td></tr>
-            <tr><td>Mid-Range HD Machine</td><td>Fresenius 4008S, B. Braun Dialog+, Nikkiso</td><td>~₹8 Lakh – ₹12 Lakh</td><td>Multi-specialty hospitals; reliable UF control</td></tr>
-            <tr><td>Advanced / Online HDF</td><td>Fresenius 5008S / 6008, Baxter Artis</td><td>~₹15 Lakh – ₹25+ Lakh</td><td>Tertiary ICUs, cardiac-sensitive patients</td></tr>
-            <tr><td>Recurring Consumable</td><td>Single-use Hollow-Fiber Dialyzer</td><td>~₹700 – ₹1,800 / unit</td><td>Recurring revenue driver per 4-hour session</td></tr>
+            <tr>
+              <td><strong>Standard Hemodialysis</strong></td>
+              <td>Nipro, B. Braun (entry), Fresenius (refurb)</td>
+              <td>~&#8377;5 Lakh &ndash; &#8377;8 Lakh</td>
+              <td>Small clinics &amp; high-volume routine HD</td>
+            </tr>
+            <tr>
+              <td><strong>Mid-Range HD Machine</strong></td>
+              <td>Fresenius 4008S, B. Braun Dialog+, Nikkiso</td>
+              <td>~&#8377;8 Lakh &ndash; &#8377;12 Lakh</td>
+              <td>Multi-specialty hospitals; volumetric UF control</td>
+            </tr>
+            <tr>
+              <td><strong>Advanced / Online HDF</strong></td>
+              <td>Fresenius 5008S / 6008, Baxter Artis</td>
+              <td>~&#8377;15 Lakh &ndash; &#8377;25+ Lakh</td>
+              <td>Tertiary ICUs &amp; cardiac-sensitive patients</td>
+            </tr>
+            <tr>
+              <td><strong>Recurring Consumable</strong></td>
+              <td>Single-use Hollow-Fiber Dialyzer</td>
+              <td>~&#8377;700 &ndash; &#8377;1,800 / unit</td>
+              <td>Recurring revenue driver per 4-hour session</td>
+            </tr>
           </tbody>
         </table>
       </div>
-      <div class="pm-callout">
-        <strong>MedTech PM Insight:</strong> Just like printers and ink, hospitals buy the machine once (CapEx), while <strong>dialyzers, bloodlines, and acid/bicarbonate concentrates</strong> generate continuous recurring revenue (OpEx) every single treatment session.
+
+      <div class="note">
+        <strong>MedTech PM Insight:</strong> Hospitals buy the machine once (CapEx), while <strong>dialyzers, bloodlines, and acid/bicarbonate concentrates</strong> generate continuous recurring revenue (OpEx) every single treatment session.
       </div>
     </section>
 
-    <!-- Common Alarms & PM Checks -->
-    <section class="section-card">
-      <h3>Common Alarms &amp; PM Checks</h3>
-      <ul class="alarm-list">
-        <li><strong>Conductivity Alarm:</strong> Usually an empty acid/bicarbonate jug, air in the suction line, or a fouled conductivity sensor cell.</li>
-        <li><strong>TMP (Transmembrane Pressure) Alarm:</strong> Signals a clotted dialyzer, kinked bloodline, or clogged ultrafiltration (UF) line.</li>
-        <li><strong>Air Detector False Trigger:</strong> Often foam/micro-bubbles in the venous drip chamber or debris on the ultrasonic sensor.</li>
-        <li><strong>Routine PM Checks:</strong> Verify thermal/chemical disinfection cycles, calibrate blood pump flow and pressure sensors, run electrical safety tests, and check RO water quality (TDS, conductivity, endotoxins).</li>
-      </ul>
+    <!-- 7. Next-Gen Features -->
+    <section class="card">
+      <h2>7. Next-Gen Hemodialysis Features</h2>
+      <div class="feature-list">
+        <div class="feature-item">
+          <strong>Real-Time Kt/V Clearance Tracking</strong>
+          Continuously calculates toxin removal efficiency throughout the session via optical/ionic sensors.
+        </div>
+        <div class="feature-item">
+          <strong>Online Hemodiafiltration (HDF)</strong>
+          Combines diffusion with high convective fluid exchange for improved middle-molecule clearance.
+        </div>
+        <div class="feature-item">
+          <strong>Adaptive Biofeedback Control</strong>
+          Monitors hematocrit and thermal balance dynamically to prevent sudden drops in blood pressure.
+        </div>
+        <div class="feature-item">
+          <strong>Automated Thermal Disinfection</strong>
+          Runs built-in hot-rinse and citric/peracetic disinfection cycles to reduce manual turnaround time.
+        </div>
+      </div>
     </section>
+
+    <footer>
+      Built by Pradhiba K &bull; KPBioBizz Biomedical Instruments Archive
+    </footer>
   </main>
 
+  <script>
+    // 1. Interactive 4-Branch Mind Map
+    const stageDetails = [
+      '<strong>01. Blood Circuit (200&ndash;500 mL/min):</strong> Draws blood from the patient&rsquo;s AV fistula using a peristaltic roller pump that squeezes tubing externally without touching blood. A heparin pump infuses anticoagulant to prevent clotting inside the circuit, while arterial and venous drip chambers trap pressure spikes and bubbles.',
+      '<strong>02. Hollow-Fiber Dialyzer (The Artificial Kidney):</strong> Thousands of microscopic semi-permeable fibers sit inside a plastic cylinder. Blood flows down inside the fibers while dialysate flows upward outside them (counter-current flow) to maximize diffusion and ultrafiltration of urea, creatinine, and excess fluid.',
+      '<strong>03. Dialysate Circuit (~36&ndash;37&deg;C):</strong> Mixes purified RO water with acid and bicarbonate concentrates via proportioning pumps, warms the fluid to body temperature, degasses air bubbles, and sends spent dialysate to the drain.',
+      '<strong>04. Safety Sensors &amp; Monitors:</strong> An ultrasonic air detector clamps the venous line instantly if micro-bubbles appear; an optical blood leak detector checks spent dialysate for ruptured fibers; and conductivity/TMP sensors verify electrolyte balance and transmembrane pressure.'
+    ];
+
+    function selectStage(idx) {
+      document.querySelectorAll('.flow-step').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+      document.getElementById('flow-detail').innerHTML = stageDetails[idx];
+    }
+
+    // 2. Interactive Dual-Circuit Flowchart Controls
+    let isPaused = false;
+
+    function toggleFlow() {
+      isPaused = !isPaused;
+      document.getElementById('flowContainer').classList.toggle('paused', isPaused);
+      document.getElementById('pauseBtn').innerText = isPaused ? 'Resume Flow' : 'Pause Flow';
+    }
+
+    function highlightCircuit(mode, btnEl) {
+      const blood = document.querySelector('.circuit-blood');
+      const dialysate = document.querySelector('.circuit-dialysate');
+
+      blood.classList.toggle('dimmed', mode === 'dialysate');
+      dialysate.classList.toggle('dimmed', mode === 'blood');
+
+      document.querySelectorAll('.flow-controls .flow-btn:not(.pause)').forEach(btn => btn.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    // 3. Pricing Bar Chart Canvas
+    const priceCanvas = document.getElementById('price-canvas');
+    const pctx = priceCanvas.getContext('2d');
+    const tiers = ['Standard HD', 'Mid-Range HD', 'Online HDF'];
+    const priceData = {
+      in: { label: 'Approx. Midpoint Price in India (₹ Lakhs)', color: '#2ed9bf', values: [6.5, 10.0, 20.0] },
+      us: { label: 'Approx. Global Equivalent ($ USD)', color: '#ff7340', values: [7800, 12000, 24000] }
+    };
+
+    function drawPrices(region) {
+      const ds = priceData[region];
+      const w = priceCanvas.width, h = priceCanvas.height;
+      const padL = 70, padR = 30, padT = 46, padB = 50;
+      pctx.fillStyle = '#080d14';
+      pctx.fillRect(0, 0, w, h);
+
+      const maxVal = Math.max(...ds.values) * 1.2;
+      pctx.fillStyle = '#eef4fa';
+      pctx.font = 'bold 13px Plus Jakarta Sans, sans-serif';
+      pctx.fillText(ds.label, padL, 26);
+
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const slotW = plotW / tiers.length;
+      const barW = Math.min(110, slotW * 0.45);
+
+      pctx.strokeStyle = '#24354d';
+      pctx.font = '11px Plus Jakarta Sans, sans-serif';
+      pctx.fillStyle = '#9eb3c7';
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + plotH - (plotH * i) / 4;
+        pctx.beginPath(); pctx.moveTo(padL, y); pctx.lineTo(w - padR, y); pctx.stroke();
+        const v = (maxVal * i) / 4;
+        pctx.fillText(region === 'in' ? '₹' + v.toFixed(0) + 'L' : '$' + Math.round(v), 12, y + 4);
+      }
+
+      tiers.forEach((label, i) => {
+        const val = ds.values[i];
+        const bh = (val / maxVal) * plotH;
+        const x = padL + i * slotW + (slotW - barW) / 2;
+        const y = padT + plotH - bh;
+        pctx.fillStyle = ds.color;
+        pctx.fillRect(x, y, barW, bh);
+
+        pctx.fillStyle = '#eef4fa';
+        pctx.font = 'bold 12px Plus Jakarta Sans, sans-serif';
+        pctx.textAlign = 'center';
+        pctx.fillText(region === 'in' ? '~₹' + val + 'L' : '~$' + val.toLocaleString(), x + barW / 2, y - 8);
+        pctx.fillStyle = '#d1dfec';
+        pctx.font = '12px Plus Jakarta Sans, sans-serif';
+        pctx.fillText(label, x + barW / 2, h - 22);
+        pctx.textAlign = 'left';
+      });
+    }
+
+    function setRegion(region, btn) {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      drawPrices(region);
+    }
+
+    drawPrices('in');
+  </script>
 </body>
 </html>
