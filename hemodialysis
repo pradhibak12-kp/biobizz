@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hemodialysis Machine — KPBioBizz</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    .device-page { max-width: 1000px; margin: 0 auto; padding: 24px 20px 60px; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .back-link { display: inline-block; margin-bottom: 18px; color: #162A3A; font-weight: 600; text-decoration: none; font-size: 14px; }
+    .back-link:hover { text-decoration: underline; }
+    .hero-card { background: #162A3A; color: #FFFFFF; border-radius: 16px; padding: 28px 26px; margin-bottom: 24px; }
+    .hero-card .tag-pill { display: inline-block; background: #4FA3A5; color: #FFFFFF; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 10px; }
+    .hero-card h2 { margin: 0 0 10px; font-size: 28px; font-weight: 800; }
+    .hero-card p.hook { margin: 0; font-size: 16px; line-height: 1.6; color: #E2EEF2; }
+    .section-card { background: #FFFFFF; border: 1px solid #DDE5EA; border-radius: 14px; padding: 22px; margin-bottom: 20px; box-shadow: 0 4px 14px rgba(22, 42, 58, 0.04); }
+    .section-card h3 { margin: 0 0 14px; font-size: 17px; color: #162A3A; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; }
+    .mindmap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .mm-card { background: #F6F7F5; border-radius: 10px; padding: 14px; border-left: 4px solid #162A3A; }
+    .mm-card.blood { border-left-color: #D64545; }
+    .mm-card.dialyzer { border-left-color: #7B5EA7; }
+    .mm-card.dialysate { border-left-color: #2B7CB3; }
+    .mm-card.safety { border-left-color: #D9822B; }
+    .mm-card h4 { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: #162A3A; }
+    .mm-card ul { margin: 0; padding-left: 16px; font-size: 13px; line-height: 1.5; color: #334A5C; }
+    .evo-img { width: 100%; border-radius: 10px; border: 1px solid #DDE5EA; display: block; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #E6ECF0; }
+    th { background: #F1F5F7; color: #162A3A; font-weight: 800; font-size: 12px; text-transform: uppercase; }
+    .pm-callout { margin-top: 14px; background: #FFF8EE; border-left: 4px solid #D9822B; padding: 12px 14px; border-radius: 6px; font-size: 13.5px; color: #3A3228; line-height: 1.5; }
+    .alarm-list { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; color: #2C3E50; }
+  </style>
+</head>
+<body>
+
+  <!-- Same KPBioBizz Header -->
+  <header class="header">
+    <div class="brand">
+      <h1>KPBioBizz</h1>
+      <span class="sub">BIOMEDICAL INSTRUMENTS ARCHIVE</span>
+    </div>
+    <div class="counter">LIFE SUPPORT DEEP-DIVE</div>
+  </header>
+
+  <main class="device-page">
+    <a href="index.html" class="back-link">&larr; Back to All Instruments</a>
+
+    <!-- Hook Intro -->
+    <section class="hero-card">
+      <span class="tag-pill">Life Support</span>
+      <h2>Hemodialysis Machine</h2>
+      <p class="hook">
+        <strong>Imagine your blood leaving your body, getting deep-cleaned outside, and returning—all while you sit in a chair for four hours.</strong><br>
+        When a patient’s kidneys can no longer filter waste and extra fluid, this machine steps in as an artificial kidney—pumping blood through a microscopic filter, washing away toxins, balancing salts, and watching for tiny air bubbles or leaks every second along the way.
+      </p>
+    </section>
+
+    <!-- Mind Map (4-Card Grid) -->
+    <section class="section-card">
+      <h3>System Mind Map</h3>
+      <div class="mindmap-grid">
+        <div class="mm-card blood">
+          <h4>BLOOD CIRCUIT</h4>
+          <ul>
+            <li>Access from AV fistula</li>
+            <li>Roller pump (200–500 mL/min)</li>
+            <li>Heparin pump (prevents clotting)</li>
+            <li>Arterial &amp; venous traps</li>
+          </ul>
+        </div>
+        <div class="mm-card dialyzer">
+          <h4>THE DIALYZER</h4>
+          <ul>
+            <li>Thousands of hollow fibers</li>
+            <li>Semi-permeable membrane</li>
+            <li>Counter-current flow</li>
+            <li>Diffusion + ultrafiltration</li>
+          </ul>
+        </div>
+        <div class="mm-card dialysate">
+          <h4>DIALYSATE CIRCUIT</h4>
+          <ul>
+            <li>RO water + acid &amp; bicarb</li>
+            <li>Proportioning pump &amp; heater (~37°C)</li>
+            <li>Degassing chamber</li>
+            <li>Sends waste to drain</li>
+          </ul>
+        </div>
+        <div class="mm-card safety">
+          <h4>SAFETY SENSORS</h4>
+          <ul>
+            <li>Ultrasonic air bubble detector</li>
+            <li>Venous line clamp</li>
+            <li>Optical blood leak detector</li>
+            <li>Conductivity &amp; TMP monitors</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evolution Timeline Card -->
+    <section class="section-card">
+      <h3>Evolution Timeline (1943 – 2026)</h3>
+      <img src="hemodialysis-evolution.png" alt="4-panel evolution timeline of the hemodialysis machine from 1943 to 2026" class="evo-img">
+    </section>
+
+    <!-- Key Parts & Sensors -->
+    <section class="section-card">
+      <h3>Core Parts &amp; Sensors</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Subsystem</th>
+              <th>Component</th>
+              <th>Real-World Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Blood Circuit</td><td>Peristaltic Roller Pump</td><td>Moves blood at ~200–500 mL/min without blood touching the pump.</td></tr>
+            <tr><td>Blood Circuit</td><td>Heparin Pump</td><td>Slowly adds blood thinner so blood doesn't clot inside tubing.</td></tr>
+            <tr><td>The Filter</td><td>Hollow-Fiber Dialyzer</td><td>Removes urea, creatinine, and excess fluid via diffusion &amp; ultrafiltration.</td></tr>
+            <tr><td>Dialysate Circuit</td><td>Proportioning Pump &amp; Heater</td><td>Mixes RO water + acid/bicarbonate concentrates and warms to ~36–37°C.</td></tr>
+            <tr><td>Safety (Blood)</td><td>Ultrasonic Air Detector</td><td>Clamps the venous line instantly if micro-bubbles are detected.</td></tr>
+            <tr><td>Safety (Dialysate)</td><td>Optical Blood Leak Detector</td><td>Watches spent dialysate for trace hemoglobin (ruptured fiber alert).</td></tr>
+            <tr><td>Safety (Balance)</td><td>Conductivity &amp; Pressure Sensors</td><td>Checks electrolyte balance and tracks TMP (Transmembrane Pressure).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Pricing & Market Comparison -->
+    <section class="section-card">
+      <h3>Indicative Pricing &amp; Market Comparison (India)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tier / Category</th>
+              <th>Typical Brands</th>
+              <th>Est. Price Range (INR)</th>
+              <th>Best Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Standard Hemodialysis</td><td>Nipro, B. Braun (entry), Fresenius (older)</td><td>~₹5 Lakh – ₹8 Lakh</td><td>Small dialysis clinics, high-volume routine HD</td></tr>
+            <tr><td>Mid-Range HD Machine</td><td>Fresenius 4008S, B. Braun Dialog+, Nikkiso</td><td>~₹8 Lakh – ₹12 Lakh</td><td>Multi-specialty hospitals; reliable UF control</td></tr>
+            <tr><td>Advanced / Online HDF</td><td>Fresenius 5008S / 6008, Baxter Artis</td><td>~₹15 Lakh – ₹25+ Lakh</td><td>Tertiary ICUs, cardiac-sensitive patients</td></tr>
+            <tr><td>Recurring Consumable</td><td>Single-use Hollow-Fiber Dialyzer</td><td>~₹700 – ₹1,800 / unit</td><td>Recurring revenue driver per 4-hour session</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pm-callout">
+        <strong>MedTech PM Insight:</strong> Just like printers and ink, hospitals buy the machine once (CapEx), while <strong>dialyzers, bloodlines, and acid/bicarbonate concentrates</strong> generate continuous recurring revenue (OpEx) every single treatment session.
+      </div>
+    </section>
+
+    <!-- Common Alarms & PM Checks -->
+    <section class="section-card">
+      <h3>Common Alarms &amp; PM Checks</h3>
+      <ul class="alarm-list">
+        <li><strong>Conductivity Alarm:</strong> Usually an empty acid/bicarbonate jug, air in the suction line, or a fouled conductivity sensor cell.</li>
+        <li><strong>TMP (Transmembrane Pressure) Alarm:</strong> Signals a clotted dialyzer, kinked bloodline, or clogged ultrafiltration (UF) line.</li>
+        <li><strong>Air Detector False Trigger:</strong> Often foam/micro-bubbles in the venous drip chamber or debris on the ultrasonic sensor.</li>
+        <li><strong>Routine PM Checks:</strong> Verify thermal/chemical disinfection cycles, calibrate blood pump flow and pressure sensors, run electrical safety tests, and check RO water quality (TDS, conductivity, endotoxins).</li>
+      </ul>
+    </section>
+  </main>
+
+</body>
+</html>
